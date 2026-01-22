@@ -2,7 +2,7 @@
 	"name": "unikernel-ai-openai-service",
 	"description": "An ai unikernel openai service written in Rust",
 	"log_level": "debug",
-	"api_key": "",
-	"base_url": "https://api.anthropic.com/v1/messages",
+	"api_key_path": "/home/lzuccarelli/.openai/token",
+	"base_url": "https://api.openai.com/v1/chat/completions",
 	"server_port": 8085
 }

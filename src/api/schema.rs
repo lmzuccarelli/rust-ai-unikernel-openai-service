@@ -4,7 +4,7 @@ use serde_json::Value;
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct OpenaiResponse {
+pub struct OpenaiChatCompletions {
     pub id: String,
     pub object: String,
     pub created: i64,
@@ -70,4 +70,21 @@ pub struct CompletionTokensDetails {
     pub accepted_prediction_tokens: i64,
     #[serde(rename = "rejected_prediction_tokens")]
     pub rejected_prediction_tokens: i64,
+}
+
+#[allow(unused)]
+#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RequestShcema {
+    pub model: String,
+    pub messages: Vec<RequestMessage>,
+    pub temperature: f64,
+}
+
+#[allow(unused)]
+#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RequestMessage {
+    pub role: String,
+    pub content: String,
 }
